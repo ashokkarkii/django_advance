@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Search and filter example</h1>
+
+    <form action="get" class="search-form">
+        <input type="text" name="q" placeholder="Search..."  value="{{ query }}" >
+
+
+        <select name="catagory" id="">
+            <option value="">All category</option>
+            <option value="Tech" {% if catagory == "Tech" %} selected {% endif %} >Tech</option>
+            <option value="News" {% if catagory == "News" %} selected {% endif %} >News</option>
+            <option value="tutorial" {% if catagory == "tutorial" %} selected {% endif %} >Tutorial </option>
+        </select>
+
+
+        <button type="submit">Search</button>
+    
+
+    </form>
+
+    <ul>
+    {% for post in posts %}
+        <li>
+            <h2>{{ post.title }}</h2>
+            <p>{{ post.content }}</p>
+            <p><strong>Category:</strong> {{ post.catagory }}</p>
+        </li>
+    {% empty %}
+        <li>No posts found</li>
+    {% endfor %}
+</ul>
+
+    
+</body>
+</html>
