@@ -1,0 +1,16 @@
+
+<h2>Create Student</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="name" placeholder="Enter Name" required>
+
+    <input type="number" name="age" placeholder="Enter Age" required>
+
+    <input type="email" name="email" placeholder="Enter Email" required>
+
+    <button type="submit">Save</button>
+</form>
+
+<a href="{% url 'read' %}">View Students</a>
