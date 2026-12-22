@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Session data show</h2>
+    <p>username:{{ request.session.username }}</p>
+    <p>course:{{ request.session.course }}</p>
+
+    <a href="{% url 'sure_delete' %}">Delete session</a>
+    <a href="{% url 'set_session' %}">Add session</a>
+    
+</body>
+</html>
